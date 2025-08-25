@@ -5,7 +5,6 @@ import com.examly.springapp.Entity.User;
 
 import com.examly.springapp.Service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -134,15 +133,6 @@ public ResponseEntity<User> getUserByEmail(@PathVariable String email) {
 
     return ResponseEntity.ok(response);
 }
-@DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
-        try {
-            userService.deleteUser(id);
-            return ResponseEntity.ok("User deleted successfully");
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
-        }
-    }
 
 
 
